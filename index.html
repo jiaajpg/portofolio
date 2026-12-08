@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Nazihah Tangguh Lestari – Portofolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#07080d;--card:#10121b;--line:#1f2333;--text:#e8eaf3;--mute:#8a90a8;--ac:#8b5cf6;--ac2:#22d3ee}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,sans-serif;line-height:1.6;overflow-x:hidden}
+canvas#bg{position:fixed;inset:0;z-index:0}
+#glow{position:fixed;width:380px;height:380px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 28%,transparent),transparent 65%);transform:translate(-50%,-50%);left:50%;top:40%}
+main,header,footer{position:relative;z-index:2}
+nav{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;backdrop-filter:blur(14px);background:rgba(7,8,13,.7);border-bottom:1px solid var(--line);z-index:5}
+nav b,.grad{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav div{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none;font-size:.9rem;transition:.2s}
+nav a:hover{color:var(--text)}
+section,#hero{padding:90px 5vw;max-width:1100px;margin:auto}
+#hero{min-height:88vh;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap-reverse}
+.tag{color:var(--ac2);letter-spacing:.2em;font-size:.8rem;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.05;margin:14px 0}
+.type{font-size:clamp(1.1rem,3vw,1.5rem);color:var(--mute);min-height:2em}
+.type i{display:inline-block;width:2px;height:1.1em;background:var(--ac2);vertical-align:-3px;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:0}}
+.btns{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{padding:12px 26px;border-radius:999px;border:1px solid var(--ac);color:var(--text);background:transparent;cursor:pointer;font:inherit;text-decoration:none;transition:.25s}
+.btn.p{background:linear-gradient(90deg,var(--ac),var(--ac2));border:0;color:#07080d;font-weight:600}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px color-mix(in srgb,var(--ac) 45%,transparent)}
+/* FOTO */
+.photo{position:relative;width:260px;height:260px;border-radius:50%;cursor:pointer;flex:none;padding:5px;background:conic-gradient(var(--ac),var(--ac2),var(--ac));animation:spin 8s linear infinite}
+.photo>div{width:100%;height:100%;border-radius:50%;background:var(--card);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;animation:spin 8s linear infinite reverse;position:relative}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.photo .ph{font-size:2.4rem;font-weight:700;color:var(--ac2)}
+.photo .ph small{display:block;font-size:.72rem;color:var(--mute);font-weight:400}
+.photo:hover{box-shadow:0 0 50px color-mix(in srgb,var(--ac) 50%,transparent)}
+h2{font-size:2rem;margin-bottom:34px}
+h2::after{content:"";display:block;width:56px;height:3px;margin-top:10px;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:3px}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:start}
+.about p{color:var(--mute);margin-bottom:14px}
+.info{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:10px;font-size:.92rem}
+.info span{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.stat b{font-size:1.8rem;display:block;color:var(--ac2)}
+.stat span{color:var(--mute);font-size:.78rem}
+.skill{margin-bottom:18px;cursor:pointer}
+.skill div{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:6px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:8px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer;font:inherit;transition:.2s}
+.chip.on,.chip:hover{color:var(--text);border-color:var(--ac);background:color-mix(in srgb,var(--ac) 18%,var(--card))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .15s,border-color .3s;will-change:transform}
+.card:hover{border-color:var(--ac)}
+.card.hide{display:none}
+.card .ic{margin-bottom:12px}.ic svg{width:46px;height:46px;display:block}
+.card p{color:var(--mute);font-size:.9rem}
+.card small{display:inline-block;margin-top:14px;color:var(--ac2);font-size:.78rem}
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:34px}
+.contacts a{text-decoration:none;color:var(--text)}
+.contacts a .card{display:flex;gap:14px;align-items:center;padding:18px}
+.contacts .ic{margin:0}
+.contacts small{margin:0;display:block;color:var(--mute)}
+form{display:grid;gap:14px;max-width:560px}
+input,textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--text);font:inherit;outline:none;transition:.2s}
+input:focus,textarea:focus{border-color:var(--ac2);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac2) 20%,transparent)}
+.rv{opacity:0;transform:translateY(34px);transition:1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.sw{position:fixed;right:16px;bottom:16px;z-index:6;display:flex;gap:8px;background:rgba(16,18,27,.85);padding:8px 10px;border:1px solid var(--line);border-radius:999px}
+.sw button{width:22px;height:22px;border-radius:50%;border:0;cursor:pointer;transition:.2s}
+.sw button:hover{transform:scale(1.25)}
+footer{text-align:center;color:var(--mute);padding:40px 5vw 90px;border-top:1px solid var(--line);font-size:.85rem}
+@media(max-width:720px){.about{grid-template-columns:1fr}#hero{padding-top:50px}.photo{width:200px;height:200px}}
+@media(hover:none){#glow{display:none}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><div id="glow"></div>
+<nav><b>NTL.</b><div><a href="#hero">Beranda</a><a href="#about">Tentang</a><a href="#projects">Proyek</a><a href="#contact">Kontak</a></div></nav>
+
+<header id="hero">
+  <div>
+    <span class="tag">Mahasiswa Sistem Informasi</span>
+    <h1>Halo, saya<br><span class="grad">Nazihah Tangguh Lestari</span></h1>
+    <div class="type"><span id="t"></span><i></i></div>
+    <div class="btns"><a class="btn p" href="#projects">Lihat Proyek</a><a class="btn" href="#contact">Hubungi Saya</a></div>
+  </div>
+  <!-- FOTO: klik lingkaran ini untuk memilih foto. Agar permanen, simpan file sebagai foto.jpg di folder yang sama -->
+  <div class="photo" id="photo" title="Klik untuk menambah foto">
+    <div>
+      <img id="img" src="foto.jpg" alt="Foto Nazihah Tangguh Lestari">
+      <span class="ph" id="ph">NTL<small>Klik untuk tambah foto</small></span>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden>
+  </div>
+</header>
+
+<main>
+<section id="about" class="rv"><h2>Tentang Saya</h2>
+<div class="about">
+  <div>
+    <p>Saya Nazihah Tangguh Lestari, mahasiswa Sistem Informasi yang tertarik pada pemrograman dan pengembangan sistem. Saya terbiasa menulis program dengan <b style="color:var(--text)">C++</b> dan <b style="color:var(--text)">Java</b>, serta menikmati proses memecahkan masalah lewat logika dan algoritma.</p>
+    <p>Selain coding, saya suka menganalisis kebutuhan pengguna, merancang basis data, dan menyusun alur sistem agar teknologi benar-benar berguna. Saya senang belajar hal baru, bekerja dalam tim, dan terus mengasah kemampuan setiap hari.</p>
+    <div class="stats"><div class="stat"><b data-n="10">0</b><span>Proyek Kuliah</span></div><div class="stat"><b data-n="2">0</b><span>Bahasa Utama</span></div><div class="stat"><b data-n="100">0</b><span>% Semangat</span></div></div>
+  </div>
+  <div class="info">
+    <div><span>Nama</span><br>Nazihah Tangguh Lestari</div>
+    <div><span>Jurusan</span><br>Sistem Informasi</div>
+    <div><span>Minat</span><br>Pemrograman, Basis Data, Analisis Sistem</div>
+    <div><span>Bahasa Pemrograman</span><br>C++, Java</div>
+  </div>
+</div></section>
+
+<section id="projects" class="rv"><h2>Proyek</h2>
+<div class="chips"><button class="chip on" data-f="all">Semua</button><button class="chip" data-f="cpp">C++</button><button class="chip" data-f="java">Java</button><button class="chip" data-f="sistem">Sistem</button></div>
+<div class="grid" id="pg"></div></section>
+
+<section id="contact" class="rv"><h2>Kontak</h2>
+<div class="contacts" id="cts"></div>
+<form id="f"><input id="nm" placeholder="Nama Anda" required><textarea id="ps" rows="4" placeholder="Tulis pesan Anda..." required></textarea><button class="btn p" type="submit">Kirim lewat WhatsApp</button></form></section>
+</main>
+<footer>© 2026 Nazihah Tangguh Lestari. Mahasiswa Sistem Informasi.</footer>
+<div class="sw" id="sw" title="Ganti warna aksen"></div>
+
+<script>
+/* ===== EDIT DATA ANDA DI SINI ===== */
+const DATA = {
+  whatsapp:  "6283850362552",     // 083850362552 (format internasional)
+  instagram: "onyour_v",
+  email:     "nazihahzia539@gmail.com",
+  projects: [
+    ["cpp","Aplikasi Kasir (C++)","Program kasir berbasis konsol dengan perhitungan total dan struk.","cpp"],
+    ["cpp","Kalkulator & Struktur Data (C++)","Implementasi stack, queue, dan sorting dari nol.","cpp"],
+    ["java","Sistem Perpustakaan (Java)","Aplikasi OOP untuk peminjaman dan pengembalian buku.","java"],
+    ["java","Data Nilai Mahasiswa (Java)","Program pengolah data nilai dengan konsep class dan array.","java"],
+    ["db","Perancangan ERD & UML","Dokumen analisis dan perancangan sistem informasi akademik.","sistem"],
+    ["html","Website Portofolio","Situs portofolio gelap interaktif yang sedang Anda lihat ini.","sistem"]
+  ]
+};
+/* ================================== */
+const ICONS={
+ig:`<svg viewBox="0 0 48 48"><defs><radialGradient id="ig" cx="30%" cy="107%" r="140%"><stop offset=".1" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset="1" stop-color="#285AEB"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#ig)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="16" r="2" fill="#fff"/></svg>`,
+wa:`<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#25D366"/><path d="M24 8a16 16 0 0 0-13.8 24L8 40l8.3-2.2A16 16 0 1 0 24 8z" fill="none" stroke="#fff" stroke-width="2.6"/><g transform="translate(14.5 14.5) scale(.8)"><path fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g></svg>`,
+mail:`<svg viewBox="0 0 48 48"><rect x="4" y="9" width="40" height="30" rx="4" fill="#fff"/><path d="M4 14v21a4 4 0 0 0 4 4h6V20z" fill="#4285F4"/><path d="M44 14v21a4 4 0 0 1-4 4h-6V20z" fill="#34A853"/><path d="M34 10v10l10-6v-1a4 4 0 0 0-4-4z" fill="#FBBC04"/><path d="M4 14v-1a4 4 0 0 1 4-4h.9L24 20.5 39.1 9h.9a4 4 0 0 1 4 4v1l-10 6-10 7-10-7z" fill="#EA4335"/></svg>`,
+cpp:`<svg viewBox="0 0 48 48"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="#00599C"/><text x="24" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#fff">C++</text></svg>`,
+java:`<svg viewBox="0 0 48 48"><path d="M25 4c3 4-5 7-1 12M31 8c2 3-3 5-1 8" stroke="#E76F00" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M13 24h22v7a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8z" fill="#5382A1"/><path d="M35 26h2a4 4 0 0 1 0 8h-2" fill="none" stroke="#5382A1" stroke-width="2.4"/><path d="M10 43h28" stroke="#E76F00" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+db:`<svg viewBox="0 0 48 48"><ellipse cx="24" cy="11" rx="15" ry="6" fill="#4DB6E8"/><path d="M9 11v10c0 3.3 6.7 6 15 6s15-2.7 15-6V11c0 3.3-6.7 6-15 6S9 14.3 9 11z" fill="#2B8CC4"/><path d="M9 21v10c0 3.3 6.7 6 15 6s15-2.7 15-6V21c0 3.3-6.7 6-15 6S9 24.3 9 21z" fill="#1F6FA3"/></svg>`,
+html:`<svg viewBox="0 0 48 48"><path d="M7 4h34l-3 34-14 6-14-6z" fill="#E44D26"/><path d="M24 40.5l11-3.7L37.8 7H24z" fill="#F16529"/><path d="M15 14h22l-.5 5H20l.3 5h15.8l-1 11-11 3-11-3-.7-8h5l.4 4 6.3 1.7 6.3-1.7.6-6.5H15z" fill="#fff"/></svg>`
+};
+
+
+const root=document.documentElement;
+// Warna aksen
+[['#8b5cf6','#22d3ee'],['#f43f5e','#fb923c'],['#10b981','#a3e635'],['#3b82f6','#e879f9']].forEach(([a,b])=>{
+  const x=document.createElement('button');x.style.background=`linear-gradient(135deg,${a},${b})`;
+  x.onclick=()=>{root.style.setProperty('--ac',a);root.style.setProperty('--ac2',b)};sw.appendChild(x)});
+// Foto
+const img=document.getElementById('img'),ph=document.getElementById('ph');
+img.onload=()=>{img.style.display='block';ph.style.display='none'};
+if(img.complete&&img.naturalWidth){img.onload()}
+document.getElementById('photo').onclick=()=>file.click();
+file.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{img.src=r.result};r.readAsDataURL(f)};
+// Mengetik
+const words=['Mahasiswa Sistem Informasi','Programmer C++','Programmer Java','Pembelajar Seumur Hidup'];let wi=0,ci=0,del=false;const t=document.getElementById('t');
+(function tick(){const w=words[wi];t.textContent=w.slice(0,ci);if(!del&&ci===w.length){del=true;return setTimeout(tick,1400)}if(del&&ci===0){del=false;wi=(wi+1)%words.length}ci+=del?-1:1;setTimeout(tick,del?40:90)})();
+// Cahaya kursor
+const g=document.getElementById('glow');let mx=innerWidth/2,my=innerHeight/2;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;g.style.left=mx+'px';g.style.top=my+'px'});
+// Partikel
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');let P=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight;P=Array.from({length:Math.min(90,innerWidth/14)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
+rs();addEventListener('resize',rs);
+(function draw(){cx.clearRect(0,0,cv.width,cv.height);const ac=getComputedStyle(root).getPropertyValue('--ac2').trim();
+P.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;
+const dx=mx-p.x,dy=my-p.y,d=Math.hypot(dx,dy);if(d<140){p.x-=dx/d*1.2;p.y-=dy/d*1.2}
+cx.fillStyle=ac;cx.globalAlpha=.7;cx.beginPath();cx.arc(p.x,p.y,1.6,0,7);cx.fill();
+for(let j=i+1;j<P.length;j++){const q=P[j],l=Math.hypot(p.x-q.x,p.y-q.y);if(l<110){cx.globalAlpha=(1-l/110)*.25;cx.strokeStyle=ac;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}});
+requestAnimationFrame(draw)})();
+// Proyek
+const tilt=d=>{d.onpointermove=e=>{const r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;d.style.transform=`perspective(700px) rotateY(${x*14}deg) rotateX(${-y*14}deg) translateY(-4px)`};d.onpointerleave=()=>d.style.transform=''};
+DATA.projects.forEach(([i,h,p,c])=>{const d=document.createElement('div');d.className='card';d.dataset.c=c;d.innerHTML=`<div class="ic">${ICONS[i]}</div><h3>${h}</h3><p>${p}</p><small>#${c}</small>`;tilt(d);pg.appendChild(d)});
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');pg.querySelectorAll('.card').forEach(k=>k.classList.toggle('hide',c.dataset.f!=='all'&&k.dataset.c!==c.dataset.f))});
+// Kontak
+[[ICONS.wa,"WhatsApp","083850362552","https://wa.me/"+DATA.whatsapp],[ICONS.ig,"Instagram","@"+DATA.instagram,"https://instagram.com/"+DATA.instagram],[ICONS.mail,"Email",DATA.email,"https://mail.google.com/mail/?view=cm&fs=1&to="+DATA.email+"&su="+encodeURIComponent("Halo Nazihah")]].forEach(([i,n,v,h])=>{
+  const a=document.createElement('a');a.href=h;a.target="_blank";a.rel="noopener";a.innerHTML=`<div class="card"><div class="ic">${i}</div><div><b>${n}</b><small>${v}</small></div></div>`;tilt(a.firstChild);cts.appendChild(a)});
+f.onsubmit=e=>{e.preventDefault();const m=`Halo Nazihah, saya ${nm.value}. ${ps.value}`;window.open("https://wa.me/"+DATA.whatsapp+"?text="+encodeURIComponent(m),"_blank");f.reset()};
+// Muncul saat gulir
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const s=e.target;s.classList.add('in');
+s.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');
+s.querySelectorAll('[data-n]').forEach(n=>{const T=+n.dataset.n;let k=0;const step=Math.max(1,T/40|0);const iv=setInterval(()=>{k=Math.min(T,k+step);n.textContent=k;if(k>=T)clearInterval(iv)},30)});io.unobserve(s)}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
